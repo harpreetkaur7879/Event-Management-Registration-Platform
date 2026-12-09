@@ -263,6 +263,25 @@ export default function LandingPageRenderer({ event, availability, children }) {
               </div>
             )}
 
+            {event.galleryImages?.length > 0 && (
+              <section className={`rounded-2xl p-6 sm:p-7 ${cfg.card}`}>
+                <div className="mb-4 flex items-center gap-2.5">
+                  <span className="h-5 w-1 rounded-full" style={{ backgroundColor: accent }} />
+                  <h2 className="text-lg font-bold tracking-tight">Event Gallery</h2>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {event.galleryImages.map((imgUrl, idx) => (
+                    <img
+                      key={idx}
+                      src={imgUrl}
+                      alt={`Gallery ${idx + 1}`}
+                      className="aspect-[4/3] w-full rounded-xl object-cover"
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
             {enabledSections.map((sec) => (
               <section key={sec.id} className={`rounded-2xl p-6 sm:p-7 ${cfg.card}`}>
                 <div className="mb-4 flex items-center gap-2.5">

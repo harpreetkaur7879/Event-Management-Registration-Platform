@@ -196,6 +196,8 @@ export default function PublicEventPage() {
                     <textarea
                       rows={3}
                       required={fld.required}
+                      minLength={fld.validation?.minLength}
+                      maxLength={fld.validation?.maxLength}
                       placeholder={fld.placeholder}
                       value={responses[fld.name] || ''}
                       onChange={(e) => handleFieldChange(fld.name, e.target.value)}
@@ -213,6 +215,10 @@ export default function PublicEventPage() {
                           : fld.type
                       }
                       required={fld.required}
+                      minLength={fld.validation?.minLength}
+                      maxLength={fld.validation?.maxLength}
+                      min={fld.validation?.min}
+                      max={fld.validation?.max}
                       placeholder={fld.placeholder}
                       value={responses[fld.name] || ''}
                       onChange={(e) => handleFieldChange(fld.name, e.target.value)}

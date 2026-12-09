@@ -74,6 +74,7 @@ export default function EventBuilderPage() {
         landingPage: event.landingPage,
         formFields: event.formFields,
         bannerImage: event.bannerImage,
+        galleryImages: event.galleryImages || [],
       });
       setEvent(res.data.event);
       toast.success('Changes saved!');
@@ -91,6 +92,7 @@ export default function EventBuilderPage() {
         landingPage: event.landingPage,
         formFields: event.formFields,
         bannerImage: event.bannerImage,
+        galleryImages: event.galleryImages || [],
       });
       const res = await api.patch(`/events/${id}/status`, { status: nextStatus });
       setEvent(res.data.event);
@@ -406,6 +408,45 @@ export default function EventBuilderPage() {
                 value={event.bannerImage}
                 onChange={(url) => setEvent({ ...event, bannerImage: url })}
               />
+
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                  Event Gallery Photos (optional)
+                </label>
+                {event.galleryImages?.length > 0 && (
+                  <div className="mb-2 grid grid-cols-3 gap-2">
+                    {event.galleryImages.map((img, i) => (
+                      <div key={i} className="relative overflow-hidden rounded-lg border border-zinc-200">
+                        <img src={img} alt={`Gallery ${i + 1}`} className="h-16 w-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEvent({
+                              ...event,
+                              galleryImages: event.galleryImages.filter((_, idx) => idx !== i),
+                            })
+                          }
+                          className="absolute right-1 top-1 rounded bg-zinc-900/80 px-1.5 text-[10px] font-bold text-white"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <ImageUpload
+                  value=""
+                  onChange={(url) => {
+                    if (url) {
+                      setEvent({
+                        ...event,
+                        galleryImages: [...(event.galleryImages || []), url],
+                      });
+                    }
+                  }}
+                  hint="Add another event photo"
+                />
+              </div>
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-600">Highlights</label>
@@ -775,6 +816,74 @@ export default function EventBuilderPage() {
                         }
                         placeholder="Comma-separated options (e.g. Option 1, Option 2)"
                         className="input-field py-1.5 text-xs"
+                      />
+                    </div>
+                  )}
+
+                  {['short_text', 'long_text'].includes(fld.type) && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        min={0}
+                        placeholder="Min chars"
+                        value={fld.validation?.minLength ?? ''}
+                        onChange={(e) =>
+                          updateFormField(fld.id, {
+                            validation: {
+                              ...fld.validation,
+                              minLength: e.target.value ? Number(e.target.value) : undefined,
+                            },
+                          })
+                        }
+                        className="input-field w-24 py-1.5 text-xs"
+                      />
+                      <input
+                        type="number"
+                        min={1}
+                        placeholder="Max chars"
+                        value={fld.validation?.maxLength ?? ''}
+                        onChange={(e) =>
+                          updateFormField(fld.id, {
+                            validation: {
+                              ...fld.validation,
+                              maxLength: e.target.value ? Number(e.target.value) : undefined,
+                            },
+                          })
+                        }
+                        className="input-field w-24 py-1.5 text-xs"
+                      />
+                    </div>
+                  )}
+
+                  {fld.type === 'number' && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        placeholder="Min val"
+                        value={fld.validation?.min ?? ''}
+                        onChange={(e) =>
+                          updateFormField(fld.id, {
+                            validation: {
+                              ...fld.validation,
+                              min: e.target.value !== '' ? Number(e.target.value) : undefined,
+                            },
+                          })
+                        }
+                        className="input-field w-24 py-1.5 text-xs"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Max val"
+                        value={fld.validation?.max ?? ''}
+                        onChange={(e) =>
+                          updateFormField(fld.id, {
+                            validation: {
+                              ...fld.validation,
+                              max: e.target.value !== '' ? Number(e.target.value) : undefined,
+                            },
+                          })
+                        }
+                        className="input-field w-24 py-1.5 text-xs"
                       />
                     </div>
                   )}

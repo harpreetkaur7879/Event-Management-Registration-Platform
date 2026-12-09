@@ -51,6 +51,7 @@ export default function EventManagePage() {
         startTime: evRes.data.event.startTime,
         endTime: evRes.data.event.endTime,
         maxRegistrations: evRes.data.event.maxRegistrations,
+        ticketCategories: evRes.data.event.ticketCategories || [],
       });
       setAnalytics(anRes.data);
       setRegistrations(regRes.data.registrations);
@@ -501,6 +502,79 @@ export default function EventManagePage() {
                 />
               </div>
             </div>
+            <div className="border-t border-slate-100 pt-3">
+              <div className="mb-2 flex items-center justify-between">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Ticket Categories
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditForm({
+                      ...editForm,
+                      ticketCategories: [
+                        ...(editForm.ticketCategories || []),
+                        { name: '', description: '', quantity: 50, registeredCount: 0 },
+                      ],
+                    })
+                  }
+                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                >
+                  + Add Tier
+                </button>
+              </div>
+              <div className="max-h-40 space-y-2 overflow-y-auto pr-1">
+                {(editForm.ticketCategories || []).map((tc, idx) => (
+                  <div key={tc._id || idx} className="grid grid-cols-12 items-center gap-2">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Tier name"
+                      value={tc.name}
+                      onChange={(e) =>
+                        setEditForm({
+                          ...editForm,
+                          ticketCategories: editForm.ticketCategories.map((item, i) =>
+                            i === idx ? { ...item, name: e.target.value } : item
+                          ),
+                        })
+                      }
+                      className="input-field col-span-7 py-1.5 text-xs"
+                    />
+                    <input
+                      type="number"
+                      min={Math.max(1, tc.registeredCount || 0)}
+                      required
+                      value={tc.quantity}
+                      onChange={(e) =>
+                        setEditForm({
+                          ...editForm,
+                          ticketCategories: editForm.ticketCategories.map((item, i) =>
+                            i === idx ? { ...item, quantity: Number(e.target.value) } : item
+                          ),
+                        })
+                      }
+                      className="input-field col-span-4 py-1.5 text-xs"
+                    />
+                    <button
+                      type="button"
+                      disabled={(tc.registeredCount || 0) > 0 || editForm.ticketCategories.length === 1}
+                      onClick={() =>
+                        setEditForm({
+                          ...editForm,
+                          ticketCategories: editForm.ticketCategories.filter((_, i) => i !== idx),
+                        })
+                      }
+                      className="col-span-1 text-center text-xs font-bold text-rose-500 disabled:opacity-30"
+                      title="Remove tier"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
