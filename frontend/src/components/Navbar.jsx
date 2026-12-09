@@ -130,6 +130,14 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <Link
+                  to="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className={navLinkClass('/admin')}
+                >
+                  <Shield className="h-4 w-4" />
+                  Admin
+                </Link>
                 <Link to="/login" onClick={() => setMobileOpen(false)} className="btn-secondary">
                   Sign In
                 </Link>
